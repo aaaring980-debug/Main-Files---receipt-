@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Receipt Splitter – Alcohol, Tax &amp; Tip</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Receipt Splitter</h1>
+    <p class="tagline">Paste a picture of a receipt, pick out the alcohol, and see what it costs with tax and tip.</p>
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" class="tab" data-tab="single" aria-selected="true">One receipt</button>
+      <button type="button" role="tab" class="tab" data-tab="multi" aria-selected="false">Multiple receipts</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Each tab is filled in by app.js (see the Workspace class). -->
+    <section id="tab-single" class="tab-panel" role="tabpanel"></section>
+    <section id="tab-multi" class="tab-panel hidden" role="tabpanel"></section>
+
+    <details class="card" id="keywords-card">
+      <summary>Customize alcohol keywords</summary>
+      <p class="hint">One word or phrase per line. These add to the built-in list and are saved in this browser.</p>
+      <div class="grid">
+        <label>Also count as alcohol
+          <textarea id="extra-keywords" rows="5" placeholder="e.g. house lager&#10;flight"></textarea>
+        </label>
+        <label>Never count as alcohol
+          <textarea id="extra-exclusions" rows="5" placeholder="e.g. beer nuts"></textarea>
+        </label>
+      </div>
+    </details>
+  </main>
+
+  <footer>
+    <p>Everything runs in your browser. Receipts and pictures are never uploaded anywhere.</p>
+  </footer>
+
+  <script src="parser.js"></script>
+  <script src="ocr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
